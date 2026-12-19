@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "./styles/transitions.css";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-paper: #f5f4ef;
+  --color-ink: #0d0f0c;
+  --color-ink-2: #4a4d46;
+  --color-line: #e2e0d8;
+  --color-lime: #c6f432;
+  --color-volt: #3b5bfd;
+  --color-coral: #ff6b4a;
+}
+
+/* Transitions.dev token overrides to match the ARCFLOW palette */
+:root {
+  --tabs-bar-bg: rgba(13, 15, 12, 0.06);
+  --tabs-pill-bg: #0d0f0c;
+  --tabs-text-muted: rgba(13, 15, 12, 0.7);
+  --tabs-text-active: #f5f4ef;
+  --shimmer-base: #8a8d84;
+  --shimmer-highlight: #0d0f0c;
+  --toggle-travel: 20px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--color-lime); color: var(--color-ink); }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(13,15,12,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13,15,12,.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* moving border (Aceternity-style) */
+@keyframes spin-border { to { --a: 360deg; } }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.moving-border {
+  position: relative;
+  isolation: isolate;
+}
+.moving-border::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 65%, var(--color-lime) 80%, var(--color-volt) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-border 3.2s linear infinite;
+}
+
+/* beam / spotlight */
+@keyframes beam { 0% { opacity: 0; transform: translate(-30%, -40%) rotate(-28deg) scaleX(.6); } 100% { opacity: 1; transform: translate(-30%, -40%) rotate(-28deg) scaleX(1); } }
+.beam {
+  position: absolute; left: 10%; top: 0; width: 140%; height: 70%;
+  background: radial-gradient(ellipse at center, rgba(198,244,50,.55), rgba(59,91,253,.18) 40%, transparent 70%);
+  filter: blur(40px);
+  animation: beam 1.6s cubic-bezier(.22,1,.36,1) .2s both;
+  pointer-events: none;
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+
+input[type=range].knob {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--color-ink) var(--p, 50%), rgba(13,15,12,.12) var(--p, 50%));
+  outline: none;
+}
+input[type=range].knob::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--color-lime); border: 3px solid var(--color-ink); cursor: grab;
+  box-shadow: 0 4px 14px rgba(13,15,12,.25); transition: transform .2s;
+}
+input[type=range].knob:active::-webkit-slider-thumb { transform: scale(1.15); cursor: grabbing; }
+input[type=range].knob::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--color-lime); border: 3px solid var(--color-ink); }
+input[type=range].knob:focus-visible { box-shadow: 0 0 0 3px rgba(59,91,253,.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
